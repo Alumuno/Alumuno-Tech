@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumuno Technologies Inc. — Business Plan</title>
+<style>
+  :root{
+    --bg:#0b0b12; --panel:#14141f; --edge:#262637;
+    --text:#e8e8f2; --dim:#9a9ab0;
+    --gold:#c9a227; --purple:#6d4aff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.65; padding:2rem 1rem;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  a{color:var(--purple)}
+  header{text-align:center;padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--edge)}
+  header h1{font-size:2rem;letter-spacing:.12em;color:var(--gold)}
+  header h2{font-weight:400;color:var(--dim);margin-top:.4rem;font-size:1rem}
+  header .meta{margin-top:1rem;font-size:.85rem;color:var(--dim)}
+  header .meta b{color:var(--text);font-weight:600}
+  section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:1.6rem;margin:1.4rem 0}
+  h2.sec{color:var(--gold);font-size:1.15rem;letter-spacing:.06em;margin-bottom:.9rem;text-transform:uppercase}
+  h3{color:var(--purple);margin:1rem 0 .4rem;font-size:.98rem}
+  p{margin:.5rem 0;color:var(--text)}
+  ul{margin:.5rem 0 .5rem 1.2rem}
+  li{margin:.3rem 0}
+  table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+  th,td{border:1px solid var(--edge);padding:.5rem .6rem;text-align:left}
+  th{background:#1b1b29;color:var(--gold);font-weight:600}
+  td b{color:var(--gold)}
+  .badge{display:inline-block;background:rgba(109,74,255,.15);border:1px solid var(--purple);
+    color:#cfc4ff;border-radius:999px;padding:.15rem .7rem;font-size:.78rem;margin:.2rem .25rem .2rem 0}
+  .win{color:var(--gold);font-weight:700}
+  footer{border-top:1px solid var(--edge);margin-top:2rem;padding:1.5rem 0;text-align:center;color:var(--dim);font-size:.85rem}
+  .backdoor{display:inline-block;margin-bottom:1rem;color:var(--dim);text-decoration:none;font-size:.85rem}
+  .backdoor:hover{color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backdoor" href="/">← Back to the doors</a>
+<header>
+  <h1>ALUMUNO TECHNOLOGIES INC.</h1>
+  <h2>Business Plan — December 2026</h2>
+  <div class="meta">
+    <b>Founder:</b> Jack Wolf Edwards · Victoria, British Columbia, Canada<br>
+    <b>Email:</b> jax@alumuno.com · <b>Incorporated:</b> October 2026 (BC Registries)<br>
+    <b>Banking:</b> TD Canada Trust corporate chequing
+  </div>
+</header>
+
+<section>
+  <h2 class="sec">1 · Executive Summary</h2>
+  <p>Alumuno Technologies Inc. is a Canadian technology company built around a portfolio of proprietary data-compression, integrity, and computation inventions developed and validated in-house over the past year.</p>
+  <p>Our flagship product, <b>LUWO-V7</b>, is a provably lossless columnar compression engine that outperforms the industry-standard zstd-19 algorithm on real telemetry data:</p>
+  <table>
+    <tr><th>Metric</th><th>LUWO-V7 (v0.5)</th><th>zstd-19</th></tr>
+    <tr><td>Size reduction</td><td><b>95.3%</b></td><td>94.3%</td></tr>
+    <tr><td>Throughput</td><td><b>6.9 MB/s</b></td><td>5.0 MB/s</td></tr>
+    <tr><td>Losslessness</td><td>Byte-exact (round-trip verified)</td><td>Byte-exact</td></tr>
+  </table>
+  <p>These results were achieved on large real-world JSONL telemetry streams (664,499-line, ~294MB production logs), not synthetic benchmarks. Authorship and timestamping are independently verifiable: every release is anchored on Solana mainnet, and tamper-resistance was tested with a forced-crash kill protocol ("Vulture Protocol") during development.</p>
+  <p>The company holds filed Canadian patents — including <span class="badge">Patent No. 3,321,357</span> covering a photonic light-computation engine (<b>LUWO Pods</b>) — with additional patent applications in progress. Alumuno is seeking pre-profit funding through Canada's Industrial Research Assistance Program (IRAP) to maintain and prosecute its patent portfolio, harden LUWO-V7 for commercial licensing, and reach first licensing revenue.</p>
+</section>
+
+<section>
+  <h2 class="sec">2 · The Opportunity</h2>
+  <p>Data volumes are exploding while budgets aren't. Every company with telemetry, logs, IoT feeds, or analytics pipelines pays three times for the same bytes: storage, bandwidth, and compute. Compression is the only lever that shrinks all three at once.</p>
+  <p>Yet the market is served by open-source defaults (gzip, zstd) tuned for general-purpose use. Domain-aware, columnar, and verifiable compression — where the stream is compressed <i>and</i> provably intact and authorship-stamped — is underserved, especially for:</p>
+  <ul>
+    <li><b>Telemetry and machine-data platforms</b> (high-repetition JSONL/log streams — LUWO-V7's strongest regime)</li>
+    <li><b>Regulated and audited environments</b> (compression + tamper-evident timestamping in one pipeline)</li>
+    <li><b>Embedded and bandwidth-constrained deployments</b> (one dependency, local operation, no cloud required)</li>
+  </ul>
+  <p>Existing timestamping services (OpenTimestamps, Simple Proof, ProvenDB, OriginStamp) prove <i>when</i> a document existed, but none integrate compression, encryption, chaining, and anchoring into a single local command. That integration gap is our wedge.</p>
+</section>
+
+<section>
+  <h2 class="sec">3 · Technology &amp; Intellectual Property</h2>
+  <h3>3.1 Compression portfolio</h3>
+  <ul>
+    <li><b>LUWO-V7 (columnar-press)</b> — flagship. Dictionary-based columnar compression for structured streams; 95.3% reduction, 6.9 MB/s throughput, byte-exact verified over ~20,000-line diffed round-trips with zero mismatches. Open reference implementation: <a href="https://github.com/Alumuno-Tech/luwo-compression">github.com/Alumuno-Tech/luwo-compression</a> (bench methodology public; sealed press internals proprietary).</li>
+    <li><b>Earlier engines (LUWO-V6, industrial v3.1)</b> — validated predecessors; concepts folded into V7.</li>
+    <li>A prior compression engine outperformed ZSTD in a hackathon benchmark setting.</li>
+  </ul>
+  <h3>3.2 Integrity &amp; provenance pipeline</h3>
+  <p>Single-command pipeline: compress → encrypt → hash-chain → anchor on Solana mainnet. Round-trip verification is a first-class feature, not an afterthought.</p>
+  <h3>3.3 Patents &amp; trademarks</h3>
+  <ul>
+    <li><b>Canadian Patent No. 3,321,357</b> — photonic light-computation engine (<b>LUWO Pods</b>).</li>
+    <li><b>Additional patent application(s) in progress</b> — extending the hardware/software computation portfolio.</li>
+    <li>Supporting R&amp;D data on data-crawling and ingestion pipelines.</li>
+    <li>Filed trademarks, including a brand-associated font.</li>
+    <li>Portfolio administration (assignment to Alumuno Technologies Inc., maintenance fees — currently $150 for the active patent) is in progress with the Canadian Intellectual Property Office (CIPO).</li>
+  </ul>
+  <h3>3.4 Defensive posture</h3>
+  <p>Core proprietary techniques (internal press format, chunker internals) are withheld from public repos; public benchmarks cite reproducible results on published data. Full evidence is held in reserve.</p>
+</section>
+
+<section>
+  <h2 class="sec">4 · Products &amp; Revenue Model</h2>
+  <table>
+    <tr><th>Lane</th><th>Product</th><th>Revenue model</th><th>Stage</th></tr>
+    <tr><td>ENGINES</td><td>LUWO-V7 commercial license</td><td>Per-seat / per-server licensing; enterprise support</td><td>Seek first license deals</td></tr>
+    <tr><td>ENGINES</td><td>Integrity pipeline (seal/chain/anchor)</td><td>Subscription for verified-anchoring service</td><td>Prototype complete</td></tr>
+    <tr><td>INVENTION</td><td>LUWO Pods (photonic computation) — Pat. No. 3,321,357</td><td>Patent licensing / co-development with research partners</td><td>Patent granted; seeking university lab collaboration</td></tr>
+    <tr><td>STREETS</td><td>Custom hand-drawn sigils (commissions)</td><td>Direct sales, $50–150 sliding, 5 slots/week</td><td><b>Live — selling today</b></td></tr>
+    <tr><td>STREETS</td><td>Tarot/card decks (Tarot of the Streets)</td><td>Print-on-demand (MakePlayingCards), Kickstarter campaign</td><td>Art complete; production quote pending</td></tr>
+    <tr><td>STREETS</td><td>Eight-bar rap readings</td><td>Premium bundle with deck purchases</td><td>Offered</td></tr>
+    <tr><td>DATA</td><td>Ancient AI Prompt Store, Cyma-Soma (sonic geometry engine), Omni Library (1.7M+ symbols), Cost Pulse (business anomaly detection)</td><td>App/digital sales and licensing</td><td>In development</td></tr>
+  </table>
+  <p>Near-term cash flow comes from the STREETS lanes and initial licensing conversations; durable revenue comes from the ENGINES and patent portfolio.</p>
+</section>
+
+<section>
+  <h2 class="sec">5 · Market &amp; Competition</h2>
+  <ul>
+    <li><b>Compression:</b> global data-compression spend expands with data growth; competitors are general-purpose libraries (Facebook's zstd, Google's brotli) that dominate on convenience, not specialized performance.</li>
+    <li><b>Verifiable integrity:</b> Simple Proof proved government demand (contracted by El Salvador). The integration of compression + integrity in one tool has no established incumbent.</li>
+    <li><b>Differentiation:</b> measured outperformance on real telemetry (95.3% vs 94.3%), byte-exact guarantee, local-first zero-cloud operation, one-command pipeline, on-chain authorship receipts, and protected IP (Pat. No. 3,321,357).</li>
+  </ul>
+  <p><b>Risks:</b> commodity pressure from free defaults; enterprise procurement cycles; single-founder capacity. <b>Mitigations:</b> focus on niches where verification and columnar structure matter, not general-purpose file compression; open benchmark methodology builds trust; IRAP funding extends runway and adds advisory support, precisely the gaps a solo technical founder faces.</p>
+</section>
+
+<section>
+  <h2 class="sec">6 · Roadmap (Next 90 Days)</h2>
+  <ul>
+    <li><b>Days 0–30:</b> Complete patent portfolio administration with CIPO — pay the $150 maintenance fee, assign Patent No. 3,321,357 to Alumuno Technologies Inc., advance the pending application. Publish verified benchmark suite. Ship this business plan as the front page of alumuno.com. Begin licensing outreach to telemetry/data-platform companies.</li>
+    <li><b>Days 31–60:</b> Harden LUWO-V7 into an installable commercial package with license key system. Launch Tarot of the Streets Kickstarter for immediate revenue. Deliver LUWO Pods technical brief to university research labs.</li>
+    <li><b>Days 61–90:</b> Close first paid pilot(s) of the compression/integrity pipeline. Complete investment raise. Expand STREETS product line into sustained weekly revenue.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec">7 · Team</h2>
+  <p><b>Jack Wolf Edwards — Founder, CEO, Chief Inventor.</b> Solo builder with a year of continuous shipped systems: compression engines, a fully local sovereign AI stack (Mac + Raspberry Pi, no cloud dependency), autonomous agents, cataloging/indexing infrastructure (14,000+ asset catalog), and a live consumer-products line. Background combines hands-on systems engineering with productized creative work.</p>
+</section>
+
+<section>
+  <h2 class="sec">8 · Funding Approach</h2>
+  <p>Alumuno is pursuing <b>non-dilutive pre-profit funding</b>, led by an active IRAP application, to fund:</p>
+  <table>
+    <tr><th>Priority</th><th>Use of funds</th></tr>
+    <tr><td>1</td><td>Patent maintenance, prosecution, and assignment (CIPO) — incl. $150 fee on Pat. No. 3,321,357</td></tr>
+    <tr><td>2</td><td>LUWO-V7 commercial packaging, license-key infrastructure</td></tr>
+    <tr><td>3</td><td>Hardware prototyping (LUWO Pods university lab collaboration)</td></tr>
+    <tr><td>4</td><td>First production run of physical products (card decks)</td></tr>
+    <tr><td>5</td><td>Founder operating runway</td></tr>
+  </table>
+  <p>The specific contribution amount is to be scoped with the IRAP Industrial Technology Advisor against eligible project costs. The company is also open to strategic investment discussions with parties aligned on the patent-licensing thesis.</p>
+  <p><b>Return thesis:</b> licensing revenue on protected IP plus acquisition potential of the patent portfolio to data-platform vendors.</p>
+</section>
+
+<section>
+  <h2 class="sec">9 · Contact</h2>
+  <p><b>Jack Wolf Edwards</b> — Alumuno Technologies Inc.<br>
+  jax@alumuno.com · <a href="https://alumuno.com">https://alumuno.com</a><br>
+  Victoria, BC, Canada</p>
+</section>
+
+<footer>
+  $LUWO — For Luna.<br>
+  <span class="win">By Blood. By Geometry.</span>
+</footer>
+</div>
+</body>
+</html>
