@@ -35,7 +35,6 @@
   td b{color:var(--gold)}
   .badge{display:inline-block;background:rgba(109,74,255,.15);border:1px solid var(--purple);
     color:#cfc4ff;border-radius:999px;padding:.15rem .7rem;font-size:.78rem;margin:.2rem .25rem .2rem 0}
-  .win{color:var(--gold);font-weight:700}
   footer{border-top:1px solid var(--edge);margin-top:2rem;padding:1.5rem 0;text-align:center;color:var(--dim);font-size:.85rem}
   .backdoor{display:inline-block;margin-bottom:1rem;color:var(--dim);text-decoration:none;font-size:.85rem}
   .backdoor:hover{color:var(--purple)}
@@ -65,7 +64,7 @@
     <tr><td>Losslessness</td><td>Byte-exact (round-trip verified)</td><td>Byte-exact</td></tr>
   </table>
   <p>These results were achieved on large real-world JSONL telemetry streams (664,499-line, ~294MB production logs), not synthetic benchmarks. Authorship and timestamping are independently verifiable: every release is anchored on Solana mainnet, and tamper-resistance was tested with a forced-crash kill protocol ("Vulture Protocol") during development.</p>
-  <p>The company holds filed Canadian patents — including <span class="badge">Patent No. 3,321,357</span> covering a photonic light-computation engine (<b>LUWO Pods</b>) — with additional patent applications in progress. Alumuno is seeking pre-profit funding through Canada's Industrial Research Assistance Program (IRAP) to maintain and prosecute its patent portfolio, harden LUWO-V7 for commercial licensing, and reach first licensing revenue.</p>
+  <p>The company's intellectual property position includes <span class="badge">Patent Application No. 3,321,357</span> — "System and Method for Digital Content Transformation" (filed August 2026, protecting the core content-compression pipeline) and a <b>second filed provisional application (SFM-φ)</b> extending the portfolio toward photonic computation hardware ("LUWO Pods"). Alumuno is seeking pre-profit funding through Canada's Industrial Research Assistance Program (IRAP) to regularize and prosecute its patent portfolio, harden LUWO-V7 for commercial licensing, and reach first licensing revenue.</p>
 </section>
 
 <section>
@@ -77,7 +76,7 @@
     <li><b>Regulated and audited environments</b> (compression + tamper-evident timestamping in one pipeline)</li>
     <li><b>Embedded and bandwidth-constrained deployments</b> (one dependency, local operation, no cloud required)</li>
   </ul>
-  <p>Existing timestamping services (OpenTimestamps, Simple Proof, ProvenDB, OriginStamp) prove <i>when</i> a document existed, but none integrate compression, encryption, chaining, and anchoring into a single local command. That integration gap is our wedge.</p>
+  <p>Existing timestamping services (OpenTimestamps, Simple Proof, ProvenDB, OriginStamp) prove <i>when</i> a document existed, but none integrate compression, encryption, chaining, and anchoring into a single local command. That integration gap is our wedge — and it is exactly the territory our patent application No. 3,321,357 was filed to protect.</p>
 </section>
 
 <section>
@@ -90,13 +89,13 @@
   </ul>
   <h3>3.2 Integrity &amp; provenance pipeline</h3>
   <p>Single-command pipeline: compress → encrypt → hash-chain → anchor on Solana mainnet. Round-trip verification is a first-class feature, not an afterthought.</p>
-  <h3>3.3 Patents &amp; trademarks</h3>
+  <h3>3.3 Patent portfolio &amp; trademarks</h3>
   <ul>
-    <li><b>Canadian Patent No. 3,321,357</b> — photonic light-computation engine (<b>LUWO Pods</b>).</li>
-    <li><b>Additional patent application(s) in progress</b> — extending the hardware/software computation portfolio.</li>
+    <li><b>Canadian patent application No. 3,321,357</b> — "System and Method for Digital Content Transformation" — filed 2026-08-17, inventor J. Edwards. Protects the core digital content transformation/compression system underlying the product line. Fee regularization, examination strategy, and assignment to Alumuno Technologies Inc. are in active administration with the Canadian Intellectual Property Office (CIPO).</li>
+    <li><b>Second provisional application (SFM-φ)</b> — filed; extends the portfolio toward photonic light-computation hardware (<b>LUWO Pods</b>).</li>
     <li>Supporting R&amp;D data on data-crawling and ingestion pipelines.</li>
     <li>Filed trademarks, including a brand-associated font.</li>
-    <li>Portfolio administration (assignment to Alumuno Technologies Inc., maintenance fees — currently $150 for the active patent) is in progress with the Canadian Intellectual Property Office (CIPO).</li>
+    <li>Further filings are maintained in the corporate IP registry and available on request.</li>
   </ul>
   <h3>3.4 Defensive posture</h3>
   <p>Core proprietary techniques (internal press format, chunker internals) are withheld from public repos; public benchmarks cite reproducible results on published data. Full evidence is held in reserve.</p>
@@ -108,7 +107,7 @@
     <tr><th>Lane</th><th>Product</th><th>Revenue model</th><th>Stage</th></tr>
     <tr><td>ENGINES</td><td>LUWO-V7 commercial license</td><td>Per-seat / per-server licensing; enterprise support</td><td>Seek first license deals</td></tr>
     <tr><td>ENGINES</td><td>Integrity pipeline (seal/chain/anchor)</td><td>Subscription for verified-anchoring service</td><td>Prototype complete</td></tr>
-    <tr><td>INVENTION</td><td>LUWO Pods (photonic computation) — Pat. No. 3,321,357</td><td>Patent licensing / co-development with research partners</td><td>Patent granted; seeking university lab collaboration</td></tr>
+    <tr><td>INVENTION</td><td>LUWO Pods (photonic computation) — provisional filed (SFM-φ)</td><td>Patent licensing / co-development with research partners</td><td>Provisional filed; seeking university lab collaboration</td></tr>
     <tr><td>STREETS</td><td>Custom hand-drawn sigils (commissions)</td><td>Direct sales, $50–150 sliding, 5 slots/week</td><td><b>Live — selling today</b></td></tr>
     <tr><td>STREETS</td><td>Tarot/card decks (Tarot of the Streets)</td><td>Print-on-demand (MakePlayingCards), Kickstarter campaign</td><td>Art complete; production quote pending</td></tr>
     <tr><td>STREETS</td><td>Eight-bar rap readings</td><td>Premium bundle with deck purchases</td><td>Offered</td></tr>
@@ -122,15 +121,15 @@
   <ul>
     <li><b>Compression:</b> global data-compression spend expands with data growth; competitors are general-purpose libraries (Facebook's zstd, Google's brotli) that dominate on convenience, not specialized performance.</li>
     <li><b>Verifiable integrity:</b> Simple Proof proved government demand (contracted by El Salvador). The integration of compression + integrity in one tool has no established incumbent.</li>
-    <li><b>Differentiation:</b> measured outperformance on real telemetry (95.3% vs 94.3%), byte-exact guarantee, local-first zero-cloud operation, one-command pipeline, on-chain authorship receipts, and protected IP (Pat. No. 3,321,357).</li>
+    <li><b>Differentiation:</b> measured outperformance on real telemetry (95.3% vs 94.3%), byte-exact guarantee, local-first zero-cloud operation, one-command pipeline, on-chain authorship receipts, and a filed patent application (No. 3,321,357) covering the digital content transformation system itself.</li>
   </ul>
-  <p><b>Risks:</b> commodity pressure from free defaults; enterprise procurement cycles; single-founder capacity. <b>Mitigations:</b> focus on niches where verification and columnar structure matter, not general-purpose file compression; open benchmark methodology builds trust; IRAP funding extends runway and adds advisory support, precisely the gaps a solo technical founder faces.</p>
+  <p><b>Risks:</b> commodity pressure from free defaults; enterprise procurement cycles; single-founder capacity; patent prosecution timelines. <b>Mitigations:</b> focus on niches where verification and columnar structure matter, not general-purpose file compression; open benchmark methodology builds trust; IRAP funding extends runway and adds advisory support, precisely the gaps a solo technical founder faces.</p>
 </section>
 
 <section>
   <h2 class="sec">6 · Roadmap (Next 90 Days)</h2>
   <ul>
-    <li><b>Days 0–30:</b> Complete patent portfolio administration with CIPO — pay the $150 maintenance fee, assign Patent No. 3,321,357 to Alumuno Technologies Inc., advance the pending application. Publish verified benchmark suite. Ship this business plan as the front page of alumuno.com. Begin licensing outreach to telemetry/data-platform companies.</li>
+    <li><b>Days 0–30:</b> Bring application No. 3,321,357 to full fee-paid status with CIPO and complete assignment to Alumuno Technologies Inc.; advance the SFM-φ provisional. Publish verified benchmark suite. Ship this business plan as the front page of alumuno.com. Begin licensing outreach to telemetry/data-platform companies.</li>
     <li><b>Days 31–60:</b> Harden LUWO-V7 into an installable commercial package with license key system. Launch Tarot of the Streets Kickstarter for immediate revenue. Deliver LUWO Pods technical brief to university research labs.</li>
     <li><b>Days 61–90:</b> Close first paid pilot(s) of the compression/integrity pipeline. Complete investment raise. Expand STREETS product line into sustained weekly revenue.</li>
   </ul>
@@ -146,7 +145,7 @@
   <p>Alumuno is pursuing <b>non-dilutive pre-profit funding</b>, led by an active IRAP application, to fund:</p>
   <table>
     <tr><th>Priority</th><th>Use of funds</th></tr>
-    <tr><td>1</td><td>Patent maintenance, prosecution, and assignment (CIPO) — incl. $150 fee on Pat. No. 3,321,357</td></tr>
+    <tr><td>1</td><td>Patent application regularization, prosecution, and assignment (CIPO)</td></tr>
     <tr><td>2</td><td>LUWO-V7 commercial packaging, license-key infrastructure</td></tr>
     <tr><td>3</td><td>Hardware prototyping (LUWO Pods university lab collaboration)</td></tr>
     <tr><td>4</td><td>First production run of physical products (card decks)</td></tr>
@@ -165,7 +164,7 @@
 
 <footer>
   $LUWO — For Luna.<br>
-  <span class="win">By Blood. By Geometry.</span>
+  By Blood. By Geometry.
 </footer>
 </div>
 </body>
