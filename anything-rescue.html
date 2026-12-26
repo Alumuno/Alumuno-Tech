@@ -1,0 +1,845 @@
+<!--
+  Authored by Jax Wolf
+  $LUWO — For Luna
+  © ALUMUNO TECHNOLOGIES INC.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Anything Rescue — Free Rebuild Check</title>
+<meta name="description" content="Anything turns hosting off Jan 4, 2027 and its editor is already dark. Export your app now, rebuild it in HatchIt, and own it — $49 once. Free rebuild check." />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f7;
+    --bg-2:#e2eaf3;
+    --surface:#ffffff;
+    --surface-2:#f7f9fc;
+    --ink:#101826;
+    --ink-2:#46536a;
+    --line:#cbd6e4;
+    --navy:#0c1424;
+    --navy-2:#14213a;
+    --violet:#6d28d9;
+    --violet-soft:#ede7ff;
+    --gold:#c98a00;
+    --gold-bright:#f5b921;
+    --red:#c81e2b;
+    --red-soft:#fde8ea;
+    --green:#0f7a4d;
+    --green-soft:#e2f4ea;
+    --focus:#6d28d9;
+    --font-display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --shadow:0 18px 45px rgba(16,24,38,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a101d;
+      --bg-2:#0e1626;
+      --surface:#121d31;
+      --surface-2:#0f192b;
+      --ink:#f2f5fa;
+      --ink-2:#aebbd2;
+      --line:#2a3a57;
+      --navy:#070d18;
+      --navy-2:#101c31;
+      --violet:#a78bfa;
+      --violet-soft:#241a45;
+      --gold:#f5b921;
+      --gold-bright:#f5b921;
+      --red:#ff6b76;
+      --red-soft:#3a1620;
+      --green:#4ade9e;
+      --green-soft:#123527;
+      --focus:#c4b5fd;
+      --shadow:0 18px 45px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  @media(max-width:560px){.wrap{width:calc(100% - 2rem)}}
+
+  /* top strip */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0}
+  .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.02em;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+    background:var(--navy);color:var(--gold-bright);
+    display:grid;place-items:center;
+    font-family:var(--font-display);font-size:1.15rem;font-weight:800;
+    border:1px solid color-mix(in srgb,var(--gold-bright) 45%,transparent);
+  }
+  .brand small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+  .top-cta{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    padding:.55rem 1rem;border-radius:999px;text-decoration:none;font-weight:800;font-size:.92rem;
+    background:var(--red);color:#fff;white-space:nowrap;
+  }
+  @media(max-width:480px){.brand small{display:none}.top-cta{padding-inline:.8rem;font-size:.86rem}}
+
+  /* hero */
+  .hero{padding:2.6rem 0 2.2rem;background:linear-gradient(180deg,var(--bg-2),var(--bg) 72%)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.2rem;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:1.6rem}.hero{padding-top:1.8rem}}
+  .deadline-pill{
+    display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+    background:var(--red-soft);color:var(--red);
+    border:1px solid color-mix(in srgb,var(--red) 35%,transparent);
+    padding:.45rem .8rem;border-radius:999px;font-weight:800;font-size:.86rem;
+  }
+  .deadline-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:0 0 9px}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.02;margin:0;letter-spacing:-.03em}
+  h1{font-size:clamp(2.7rem,7.2vw,4.9rem);font-weight:800;margin-top:1.05rem}
+  h1 .date{color:var(--red);white-space:nowrap}
+  .lede{font-size:clamp(1.25rem,2.6vw,1.65rem);font-weight:700;line-height:1.3;margin:1.05rem 0 0;max-width:34ch}
+  .lede em{font-style:normal;color:var(--violet)}
+  .hero-copy{color:var(--ink-2);font-size:1.05rem;max-width:56ch;margin:1rem 0 0}
+  .hero-copy strong{color:var(--ink)}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:52px;padding:.8rem 1.35rem;border-radius:14px;
+    font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;
+  }
+  .btn-primary{background:var(--violet);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--violet) 32%,transparent)}
+  @media(prefers-color-scheme:dark){.btn-primary{color:#17102e;background:#c4b5fd}}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn:hover{filter:brightness(1.05)}
+  .hero-note{margin:.9rem 0 0;color:var(--ink-2);font-size:.93rem}
+  .hero-note strong{color:var(--green)}
+
+  .countdown{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.7rem;max-width:520px;
+  }
+  .count-cell{background:var(--navy);color:#fff;border-radius:14px;padding:.75rem .4rem;text-align:center;border:1px solid var(--navy-2)}
+  .count-cell b{display:block;font-family:var(--font-mono);font-size:1.55rem;line-height:1;font-weight:600}
+  .count-cell span{display:block;margin-top:.35rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#aebbd2;font-weight:700}
+  .count-label{grid-column:1/-1;font-size:.88rem;color:var(--ink-2);font-weight:600}
+  .count-label strong{color:var(--red)}
+
+  /* rescue ticket / visual */
+  .ticket{
+    background:var(--navy);color:#f2f5fa;border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--navy-2);
+  }
+  .ticket-art{padding:1.4rem 1.4rem 0}
+  .ticket-art svg{display:block;width:100%;height:auto}
+  .ticket-body{padding:1.1rem 1.5rem 1.5rem}
+  .ticket-kicker{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
+  .ticket h2{font-size:1.75rem;margin-top:.45rem;color:#fff}
+  .ticket-steps{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.65rem}
+  .ticket-steps li{display:flex;gap:.75rem;align-items:flex-start;color:#d7e0ef}
+  .step-num{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#1c2c4a;color:var(--gold-bright);font-weight:800;font-size:.88rem;border:1px solid #31476e;margin-top:.05rem;
+  }
+  .ticket-steps strong{color:#fff}
+  .price-row{
+    margin-top:1.25rem;padding-top:1.15rem;border-top:1px dashed #3a4f78;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+  .price-big{font-family:var(--font-display);font-size:2.6rem;font-weight:800;line-height:1;color:#fff}
+  .price-big small{font-size:1rem;color:#aebbd2;font-weight:700}
+  .price-vs{text-align:right;color:#aebbd2;font-size:.92rem}
+  .price-vs s{color:#ff8a93;font-weight:700}
+  .price-vs strong{display:block;color:#fff}
+
+  section{padding:3rem 0}
+  [id]{scroll-margin-top:84px}
+  .section-head{max-width:720px}
+  .section-head h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800}
+  .section-head p{color:var(--ink-2);font-size:1.05rem;margin:.8rem 0 0}
+  .map-box{margin-top:2rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+  .map-q{margin-bottom:1.4rem}
+  .map-q-label{font-weight:700;margin:0 0 .6rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+  .chip:hover{border-color:var(--violet)}
+  .chip[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+  @media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:#c4b5fd;color:#17102e;border-color:#c4b5fd}}
+  .map-hint{color:var(--ink-2);margin:.4rem 0 0}
+  .map-result{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.4rem}
+  .map-kicker{font-family:var(--font-mono);letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 1rem}
+  .map-line{margin:.55rem 0}
+  .map-moves{margin:.4rem 0 1.2rem;padding-left:1.3rem}
+  .map-moves li{margin:.35rem 0}
+  .map-note{color:var(--ink-2);margin:1rem 0 0}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+  @media(max-width:820px){.facts{grid-template-columns:1fr}}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem}
+  .fact .when{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .fact h3{font-size:1.35rem;margin-top:.5rem}
+  .fact p{color:var(--ink-2);margin:.55rem 0 0}
+  .fact.done .when{color:var(--ink-2)}
+
+  .how{background:var(--surface-2);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+  .step-card .n{font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--violet);line-height:1}
+  .step-card h3{font-size:1.35rem;margin-top:.7rem}
+  .step-card p{color:var(--ink-2);margin:.55rem 0 0}
+
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;align-items:stretch}
+  @media(max-width:820px){.offer-grid{grid-template-columns:1fr}}
+  .offer{border-radius:24px;padding:1.6rem;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+  .offer.paid{background:var(--navy);color:#f2f5fa;border-color:var(--navy-2)}
+  .offer .tag{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--green)}
+  .offer.paid .tag{color:var(--gold-bright)}
+  .offer h3{font-size:1.8rem;margin-top:.5rem}
+  .offer .amount{font-family:var(--font-display);font-size:2.8rem;font-weight:800;line-height:1;margin-top:.8rem}
+  .offer .amount small{font-size:1rem;color:var(--ink-2);font-weight:700}
+  .offer.paid .amount small{color:#aebbd2}
+  .offer ul{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.6rem;color:var(--ink-2)}
+  .offer.paid ul{color:#d7e0ef}
+  .offer li{display:flex;gap:.6rem;align-items:flex-start}
+  .offer li::before{content:"✓";font-weight:800;color:var(--green);flex:0 0 auto}
+  .offer.paid li::before{color:var(--gold-bright)}
+  .offer .btn{margin-top:auto;padding-top:.8rem}
+  .offer .btn-wrap{margin-top:1.4rem}
+  .btn-gold{background:var(--gold-bright);color:#241a00;width:100%}
+
+  /* form */
+  .form-section{background:var(--navy);color:#f2f5fa}
+  .form-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:2.4rem;align-items:start}
+  @media(max-width:880px){.form-grid{grid-template-columns:1fr;gap:1.6rem}}
+  .form-intro h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;color:#fff}
+  .form-intro p{color:#c3cfe2;font-size:1.05rem;margin:1rem 0 0;max-width:46ch}
+  .form-intro .direct{margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px solid #2c4066;border-radius:16px;background:#0f1a2e}
+  .form-intro .direct span{display:block;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:#93a5c4;font-weight:700}
+  .form-intro .direct a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gold-bright);font-size:1.12rem;word-break:break-all}
+  .attach-note{margin-top:1.1rem;color:#c3cfe2}
+  .attach-note strong{color:#fff}
+  .form-intro .discord{margin-top:1.1rem}
+  .form-intro .discord p{color:#c3cfe2;margin:0 0 1rem}
+  .form-intro .discord .btn{width:100%}
+  .form-intro .discord a.btn{color:#241a00;justify-content:center}
+
+  form.rescue{
+    background:var(--surface);color:var(--ink);border-radius:24px;padding:1.6rem;
+    box-shadow:var(--shadow);
+  }
+  @media(max-width:560px){form.rescue{padding:1.25rem 1.1rem}}
+  .field{margin-bottom:1.05rem}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:620px){.field-row{grid-template-columns:1fr}}
+  label{display:block;font-weight:800;margin-bottom:.4rem}
+  label .opt{font-weight:600;color:var(--ink-2);font-size:.88rem}
+  input[type="text"],input[type="email"],input[type="url"],select,textarea{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+    color:var(--ink);padding:.8rem .9rem;min-height:52px;
+  }
+  textarea{min-height:104px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:var(--ink-2);opacity:.75}
+  .hint{font-size:.88rem;color:var(--ink-2);margin:.4rem 0 0}
+  .form-error{display:none;scroll-margin-top:92px;background:var(--red-soft);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:12px;padding:.8rem 1rem;font-weight:700;margin-bottom:1rem}
+  .form-error.show{display:block}
+  .submit-btn{width:100%;font-size:1.05rem;min-height:58px}
+  .fallback-btn{width:100%;margin-top:.7rem}
+  .form-foot{color:var(--ink-2);font-size:.9rem;margin:.95rem 0 0;text-align:center}
+
+  .faq-list{margin-top:1.7rem;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;font-weight:800;font-size:1.05rem;padding:1.05rem .2rem;min-height:52px;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--font-display);font-size:1.5rem;color:var(--violet);flex:0 0 auto;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-2);margin:0 .2rem 1.15rem;max-width:72ch}
+  details p strong{color:var(--ink)}
+
+  .final{
+    background:var(--violet-soft);border:1px solid color-mix(in srgb,var(--violet) 28%,transparent);
+    border-radius:26px;padding:2rem;text-align:center;
+  }
+  @media(max-width:560px){.final{padding:1.5rem 1.15rem}}
+  .final h2{font-size:clamp(1.9rem,4.6vw,2.8rem);font-weight:800}
+  .final p{color:var(--ink-2);max-width:58ch;margin:.85rem auto 0;font-size:1.05rem}
+  .final .btn{margin-top:1.4rem}
+
+  footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--ink-2);font-size:.92rem}
+  .footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+  footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  .footer-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Alumuno HatchIt rescue desk">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span>Alumuno · HatchIt<small>Rescue desk</small></span>
+    </a>
+    <a class="top-cta" href="#rescue-check">Free rebuild check</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="deadline-pill"><span class="dot" aria-hidden="true"></span> Anything hosting ends Jan 4, 2027</span>
+        <h1>Your app goes offline <span class="date">Jan 4.</span></h1>
+        <p class="lede">Your export doesn&rsquo;t have to wait — <em>free rebuild check.</em></p>
+        <p class="hero-copy">
+          Anything&rsquo;s editor already went dark on Dec 11 — what&rsquo;s left is your live app and an export door
+          that stays open until Mar 4. Send me your export ZIP — or screenshots, if that&rsquo;s what you have —
+          and I&rsquo;ll tell you plainly what a rebuild in HatchIt takes, so the next one you own outright.
+          No monthly rent. No hostage situation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rescue-check">Start my free rebuild check</a>
+          <a class="btn btn-ghost" href="#offer">See the $49 own-it offer</a>
+        </div>
+        <p class="hero-note"><strong>The check is free</strong> whether you rebuild with me or not. Export first — you can decide later.</p>
+
+        <div class="countdown" aria-label="Countdown to January 4, 2027">
+          <div class="count-cell"><b id="cd-days">–</b><span>Days</span></div>
+          <div class="count-cell"><b id="cd-hours">–</b><span>Hours</span></div>
+          <div class="count-cell"><b id="cd-mins">–</b><span>Mins</span></div>
+          <div class="count-cell"><b id="cd-secs">–</b><span>Secs</span></div>
+          <p class="count-label" id="cd-label">until <strong>Jan 4</strong> — when Anything hosting turns off and .created.app addresses can stop working.</p>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-label="How the rescue works at a glance">
+        <div class="ticket-art" aria-hidden="true">
+          <svg viewBox="0 0 520 250" role="img" aria-label="">
+            <rect x="0" y="0" width="520" height="250" rx="18" fill="#0f1a2e"/>
+            <g fill="#f5b921">
+              <circle cx="52" cy="42" r="2.4"/><circle cx="118" cy="24" r="1.7"/><circle cx="205" cy="48" r="2"/>
+              <circle cx="330" cy="28" r="1.8"/><circle cx="452" cy="52" r="2.4"/><circle cx="488" cy="118" r="1.7"/>
+              <circle cx="38" cy="128" r="1.8"/><circle cx="408" cy="92" r="1.5"/><circle cx="150" cy="92" r="1.5"/>
+            </g>
+            <!-- flight path -->
+            <path d="M70 205 C 170 150, 250 170, 330 105 S 440 55, 468 40" fill="none" stroke="#6d28d9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <!-- cracked egg -->
+            <g>
+              <path d="M92 218c-24 0-38-17-38-40 0-9 3-19 8-27l14 12 13-15 13 14 13-12c5 8 8 18 8 28 0 23-14 40-31 40z" fill="#f2f5fa"/>
+              <path d="M62 151l14 12 13-15 13 14 13-12" fill="none" stroke="#c98a00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              <ellipse cx="92" cy="196" rx="15" ry="10" fill="#ede7ff"/>
+            </g>
+            <!-- rocket -->
+            <g transform="translate(392 18) rotate(38)">
+              <path d="M40 0c16 16 24 38 24 64l-48 0c0-26 8-48 24-64z" fill="#f2f5fa"/>
+              <circle cx="40" cy="40" r="11" fill="#38bdf8" stroke="#14213a" stroke-width="4"/>
+              <path d="M16 52c-12 8-18 22-18 38l18-8z" fill="#c81e2b"/>
+              <path d="M64 52c12 8 18 22 18 38l-18-8z" fill="#c81e2b"/>
+              <path d="M28 64h24l-4 20H32z" fill="#14213a"/>
+              <path d="M40 118c7-10 7-22 0-34-7 12-7 24 0 34z" fill="#f5b921"/>
+              <path d="M40 108c4-6 4-13 0-20-4 7-4 14 0 20z" fill="#ff7a1a"/>
+            </g>
+            <!-- gold crown over egg -->
+            <g transform="translate(62 96)">
+              <path d="M4 26 L0 6 L18 18 L30 0 L42 18 L60 6 L56 26 Z" fill="#f5b921"/>
+              <rect x="4" y="26" width="52" height="7" rx="3" fill="#c98a00"/>
+            </g>
+            <text x="150" y="232" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#93a5c4">EXPORT → REBUILD → OWN</text>
+          </svg>
+        </div>
+        <div class="ticket-body">
+          <p class="ticket-kicker">The rescue, in four moves</p>
+          <h2>Don&rsquo;t let the shutdown take your app with it.</h2>
+          <ol class="ticket-steps">
+            <li><span class="step-num">1</span><span><strong>Export your app at anything.com/migrate</strong> — code, database, assets and secrets in one ZIP, emailed to you.</span></li>
+            <li><span class="step-num">2</span><span><strong>Send the form below</strong> — your app link and your export; screenshots help too.</span></li>
+            <li><span class="step-num">3</span><span><strong>Get a plain verdict:</strong> what rebuilds clean, what needs work, what it takes.</span></li>
+            <li><span class="step-num">4</span><span><strong>Rebuild in HatchIt and own it</strong> — your file, your code, your domain.</span></li>
+          </ol>
+          <div class="price-row">
+            <div class="price-big">$49 <small>once</small></div>
+            <div class="price-vs"><s>$25/month forever</s><strong>to own the rebuild</strong></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- INSTANT REBUILD MAP -->
+  <section aria-labelledby="map-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="map-heading">Get your rebuild map — right now, on this page.</h2>
+        <p>Three taps. No form, no waiting on an email. You see exactly what survives, what gets rebuilt, and what it takes to own it.</p>
+      </div>
+      <div class="map-box">
+        <div class="map-q">
+          <p class="map-q-label">What does your app do?</p>
+          <div class="chips" data-group="sitetype">
+            <button type="button" class="chip" data-value="store" aria-pressed="false">Store / shop</button>
+            <button type="button" class="chip" data-value="bookings" aria-pressed="false">Bookings</button>
+            <button type="button" class="chip" data-value="community" aria-pressed="false">Community</button>
+            <button type="button" class="chip" data-value="tool" aria-pressed="false">Tool / app</button>
+            <button type="button" class="chip" data-value="other" aria-pressed="false">Something else</button>
+          </div>
+        </div>
+        <div class="map-q">
+          <p class="map-q-label">Have you exported yet?</p>
+          <div class="chips" data-group="saved">
+            <button type="button" class="chip" data-value="yes" aria-pressed="false">Yes — ZIP saved</button>
+            <button type="button" class="chip" data-value="notyet" aria-pressed="false">Not yet</button>
+            <button type="button" class="chip" data-value="dunno" aria-pressed="false">Don&rsquo;t know how</button>
+          </div>
+        </div>
+        <div class="map-q">
+          <p class="map-q-label">Where does your domain live?</p>
+          <div class="chips" data-group="domain">
+            <button type="button" class="chip" data-value="anything" aria-pressed="false">Bought through Anything</button>
+            <button type="button" class="chip" data-value="elsewhere" aria-pressed="false">My own registrar</button>
+            <button type="button" class="chip" data-value="sub" aria-pressed="false">I only have a .created.app address</button>
+          </div>
+        </div>
+        <p class="map-hint" id="map-hint">Answer all three and your map appears here — instantly.</p>
+        <div class="map-result" id="map-result" hidden>
+          <p class="map-kicker">Your rebuild map</p>
+          <p class="map-line"><strong>Your deadline:</strong> <span id="map-deadline"></span></p>
+          <p class="map-line"><strong>What survives:</strong> everything in your export ZIP — code, database, assets and secrets. Anything emails it to you from anything.com/migrate, and the door stays open until Mar 4, 2027.</p>
+          <p class="map-line"><strong>What gets rebuilt:</strong> <span id="map-rebuilt"></span></p>
+          <p class="map-line"><strong>Your moves:</strong></p>
+          <ol class="map-moves">
+            <li id="map-move1"></li>
+            <li id="map-move2"></li>
+            <li>Rebuild free in HatchIt — hatch it, build it, preview it — then export it as your own file. <strong>$49 once.</strong> No monthly rent, ever.</li>
+          </ol>
+          <div class="map-actions">
+            <a class="btn btn-primary" href="https://alumuno.com/hatchit.html">Start free in HatchIt</a>
+          </div>
+          <p class="map-note">Want a human to check your actual site? <a href="#rescue-check">Send it below for the free rebuild check.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT HAPPENS -->
+  <section aria-labelledby="what-happens">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="what-happens">What the dates actually take</h2>
+        <p>Anything is shutting down in stages. The editor is already gone — what&rsquo;s left is a live app on borrowed time and an export door with its own deadline. Miss the order and each stage takes something you can&rsquo;t get back.</p>
+      </div>
+      <div class="facts">
+        <article class="fact done">
+          <p class="when">Already gone · Dec 11, 2026</p>
+          <h3>The editor went dark</h3>
+          <p>Anything&rsquo;s editor switched off on December 11. You can&rsquo;t change the app anymore — you can only watch it run and get your export out.</p>
+        </article>
+        <article class="fact">
+          <p class="when">Dec 28, 2026 · domain deadline</p>
+          <h3>Last day to move your domain</h3>
+          <p>If Anything sold you your domain, Dec 28 is the last day to start transferring it to a registrar you control. Transfers take about five days, and the free move into your own name.com account already closed on Dec 21.</p>
+        </article>
+        <article class="fact">
+          <p class="when">Jan 4, 2027</p>
+          <h3>Hosting turns off</h3>
+          <p>Every app goes offline, and .created.app addresses can stop working the same day. Your users hit a dead app, not your business. Exports stay open until Mar 4, 2027 — then unexported projects, databases, assets and secrets are deleted for good.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" aria-labelledby="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how">How the free rebuild check works</h2>
+        <p>No pitch deck, no sales call. You send your app link and your export ZIP, I look at the real thing, you get a straight answer.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <p class="n">01</p>
+          <h3>You export &amp; send</h3>
+          <p>Export your app at anything.com/migrate, then send your app link to <strong>jax@alumuno.com</strong> using the form below. Tell me what the app does and who it&rsquo;s for.</p>
+        </article>
+        <article class="step-card">
+          <p class="n">02</p>
+          <h3>I check the rebuild</h3>
+          <p>I go through your code, screens, and data and work out what rebuilds cleanly in HatchIt, what needs a workaround, and what won&rsquo;t carry over.</p>
+        </article>
+        <article class="step-card">
+          <p class="n">03</p>
+          <h3>You decide</h3>
+          <p>You get the verdict either way. If you want it rebuilt and owned outright, it&rsquo;s <strong>$49 once</strong>. If not, you still keep the check — and your export.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" aria-labelledby="offer-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="offer-heading">Free to check. $49 to own it.</h2>
+        <p>That&rsquo;s the whole deal. The shutdown already proved what renting your app costs you — this is the other way.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer">
+          <p class="tag">Step one · Free</p>
+          <h3>Rebuild check</h3>
+          <p class="amount">$0</p>
+          <ul>
+            <li>I review your actual app and your export — the real thing, not a guess</li>
+            <li>Plain verdict on what rebuilds, what changes, and what&rsquo;s lost</li>
+            <li>The rebuild path in HatchIt, spelled out before you pay anything</li>
+            <li>Yours to keep whether you rebuild with me or not</li>
+          </ul>
+          <div class="btn-wrap"><a class="btn btn-primary" href="#rescue-check" style="width:100%">Send my app for the free check</a></div>
+        </article>
+        <article class="offer paid">
+          <p class="tag">Step two · HatchIt Builder</p>
+          <h3>Own the rebuild</h3>
+          <p class="amount">$49 <small>once — not per month</small></p>
+          <ul>
+            <li>Rebuild your app in HatchIt and export it as your own file</li>
+            <li>Your code, your domain — no platform can switch it off on you</li>
+            <li>No monthly rent forever just to keep your own app alive</li>
+            <li>Free to hatch and look around before you pay</li>
+          </ul>
+          <div class="btn-wrap"><a class="btn btn-gold" href="https://alumuno.com/hatchit.html" target="_blank" rel="noopener">See HatchIt — $49 to own it</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section" id="rescue-check" aria-labelledby="form-heading">
+    <div class="wrap form-grid">
+      <div class="form-intro">
+        <h2 id="form-heading">Send me your Anything app</h2>
+        <p>Fill this in and hit send — it comes straight to me, no email app needed. I&rsquo;ll reply to the email you enter. <strong style="color:#fff">Your app link and your export ZIP are the whole rescue</strong> — code, database, assets and secrets, in one file Anything emails you.</p>
+        <p class="attach-note">Haven&rsquo;t exported yet? <strong>Do that first, today</strong> — anything.com/migrate, pick your projects, and the ZIP lands in your email. Screenshot every screen while the app is still live. And if Anything sold you your domain, start its transfer out by Dec 28. Send the check request now either way — just don&rsquo;t wait on the export.</p>
+        <div class="direct">
+          <span>Or email me directly</span>
+          <a href="mailto:jax@alumuno.com?subject=Anything%20Rescue%20%E2%80%94%20free%20rebuild%20check">jax@alumuno.com</a>
+        </div>
+        <div class="direct discord">
+          <span>Join the community</span>
+          <p>Builders are gathering in the ALUMUNO Discord — migration help, rebuild talk, and HatchIt support.</p>
+          <a class="btn btn-gold" href="https://discord.gg/kDp5fHwfY" target="_blank" rel="noopener">Join the ALUMUNO Discord</a>
+        </div>
+        <p class="attach-note">Losing a site on Universe instead? It goes dark Dec 31 and never exported sites at all — there&rsquo;s a <a href="https://alumuno.com/universe-rescue.html">Universe rescue page</a>, same check, same deal.</p>
+      </div>
+
+      <form class="rescue" id="rescue-form" action="https://formsubmit.co/jax@alumuno.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Anything Rescue — free rebuild check">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://alumuno.com/hatchit.html">
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="e.g. Sam Rivera" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="hint">Where I send your rebuild verdict.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-app">App name</label>
+            <input type="text" id="f-app" name="app_name" placeholder="What&rsquo;s the app called?" required>
+          </div>
+          <div class="field">
+            <label for="f-url">App link <span class="opt">(optional)</span></label>
+            <input type="url" id="f-url" name="app_link" inputmode="url" placeholder="https://your-app.created.app">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-about">What does your app do?</label>
+          <textarea id="f-about" name="what_the_app_does" placeholder="Who uses it, what it sells or books or does, anything you can&rsquo;t afford to lose…" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="f-zip">Your Anything export</label>
+          <select id="f-zip" name="anything_export_status">
+            <option value="I have exported my app from Anything and saved the ZIP.">Exported — I have my ZIP saved</option>
+            <option value="I have not exported yet, but I will do it before Jan 4.">Not yet — I&rsquo;ll export before Jan 4</option>
+            <option value="I do not know how to export from Anything. Please tell me where to look.">Don&rsquo;t know how — show me where</option>
+            <option value="Anything sold me my domain and I have not started the transfer yet.">Anything holds my domain — transfer not started</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">Send my free rebuild check →</button>
+        <button type="button" class="btn btn-ghost fallback-btn" id="mailto-btn">Or email me instead</button>
+        <p class="form-foot">Sends straight to <strong>jax@alumuno.com</strong>. I reply to the email you enter — send your export ZIP or screenshots with that reply.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-heading">Straight answers</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is the rebuild check really free?</summary>
+          <p>Yes. You send your site link and your downloads, I check them and tell you what a rebuild takes. <strong>The $49 only comes in if you decide to rebuild and own it in HatchIt.</strong> If the verdict is &ldquo;don&rsquo;t bother,&rdquo; you&rsquo;ll hear that too — and it still costs you nothing.</p>
+        </details>
+        <details>
+          <summary>What exactly should I send?</summary>
+          <p>Your <strong>app link</strong>, plus your export ZIP — code, database, assets and secrets — and a few lines on what the app does and who it&rsquo;s for. If your app takes orders or bookings you can&rsquo;t lose, say so — that&rsquo;s the first thing I&rsquo;ll look for. Screenshots help too; see below.</p>
+        </details>
+        <details>
+          <summary>I haven&rsquo;t exported yet. Am I too late?</summary>
+          <p>Not if you move in the right order. <strong>Your domain transfer has to start by Dec 28, 2026</strong> if Anything sold you the domain — that&rsquo;s the tightest door. Your app stays live until Jan 4, and exports stay open until Mar 4, 2027 — but an app that&rsquo;s offline while you rebuild is users you don&rsquo;t get back, so export today anyway. Send the form now and send your export when you have it.</p>
+        </details>
+        <details>
+          <summary>Anything says migrate to Replit. Why not?</summary>
+          <p>Because that&rsquo;s the same deal that just ended on you: your app living on someone else&rsquo;s platform, on their schedule, until they change their mind. Replit is a fine tool — it&rsquo;s still rented soil. The rescue here is a rebuild you own: your export, rebuilt in HatchIt as a file that&rsquo;s yours. <strong>Screenshot every screen</strong> of your app while it&rsquo;s still live, send me the screenshots and your export with the form above, and I&rsquo;ll tell you plainly what the rebuild takes.</p>
+        </details>
+        <details>
+          <summary>What do I get for the $49?</summary>
+          <p>HatchIt Builder, once — <strong>not a subscription</strong>. You rebuild your app in HatchIt and export it as your own file: your code, on your domain, that no platform shutdown can switch off. That&rsquo;s the difference between owning your app and renting it month after month until the landlord disappears.</p>
+        </details>
+        <details>
+          <summary>Are you Anything?</summary>
+          <p>No — and that&rsquo;s the point. This is <strong>Alumuno / HatchIt</strong>, an independent builder. Anything is the one turning the lights off on Jan 4; I&rsquo;m standing at the door with a way out. What you send goes to me at jax@alumuno.com, not back into the platform that&rsquo;s closing.</p>
+        </details>
+        <details>
+          <summary>My site is on Universe, not Anything. Can you check it?</summary>
+          <p>Send it. Universe goes dark <strong>Dec 31, 2026</strong> and never exported the site itself — same rescue, same free check, same $49 to own the rebuild. There&rsquo;s a <a href="https://alumuno.com/universe-rescue.html">Universe rescue page</a> with the downloads version of the check.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section style="padding-top:0" aria-labelledby="final-heading">
+    <div class="wrap">
+      <div class="final">
+        <h2 id="final-heading">Download first. Decide after.</h2>
+        <p>Jan 4 doesn&rsquo;t care whether you&rsquo;ve made up your mind. Get your export out while the app is still live, send it for the free check, and own whatever you build next.</p>
+        <a class="btn btn-primary" href="#rescue-check">Start my free rebuild check</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p style="margin:0"><strong style="color:var(--ink)">Alumuno · HatchIt</strong> — built by Jax. Rescue desk for builders losing their apps in the shutdown wave.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:jax@alumuno.com">jax@alumuno.com</a>
+      <a href="https://alumuno.com/hatchit.html" target="_blank" rel="noopener">HatchIt</a>
+      <a href="#rescue-check">Free rebuild check</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Countdown to Jan 4, 2027 (start of day, visitor's local time).
+     Hosting turns off that day — the export needs to happen before it. */
+  var target = new Date(2027, 0, 4, 0, 0, 0);
+  var els = {
+    d: document.getElementById("cd-days"),
+    h: document.getElementById("cd-hours"),
+    m: document.getElementById("cd-mins"),
+    s: document.getElementById("cd-secs"),
+    label: document.getElementById("cd-label")
+  };
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var diff = target.getTime() - Date.now();
+    if (diff <= 0){
+      els.d.textContent = "0"; els.h.textContent = "00";
+      els.m.textContent = "00"; els.s.textContent = "00";
+      els.label.innerHTML = "<strong>Jan 4 is here.</strong> If you saved your export, send it now — exports stay open until Mar 4 and the free check still stands.";
+      return;
+    }
+    var secs = Math.floor(diff / 1000);
+    els.d.textContent = Math.floor(secs / 86400);
+    els.h.textContent = pad(Math.floor(secs % 86400 / 3600));
+    els.m.textContent = pad(Math.floor(secs % 3600 / 60));
+    els.s.textContent = pad(secs % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Rescue form -> FormSubmit POST to jax@alumuno.com, so the lead's
+     email is captured whether or not they attach anything. The mailto
+     button underneath is the fallback for anyone who'd rather email
+     directly with their export attached. */
+  var form = document.getElementById("rescue-form");
+  var errorBox = document.getElementById("form-error");
+  var submitBtn = document.getElementById("submit-btn");
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function collect(){
+    return {
+      name: val("f-name"),
+      email: val("f-email"),
+      app: val("f-app"),
+      url: val("f-url"),
+      about: val("f-about"),
+      zip: document.getElementById("f-zip").value
+    };
+  }
+
+  function validate(data){
+    var problems = [];
+    if (!data.name) problems.push("your name");
+    if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) problems.push("a valid email so I can reply");
+    if (!data.app) problems.push("your app's name");
+    if (!data.about) problems.push("a line or two about what your app does");
+    return problems;
+  }
+
+  function buildMessage(data){
+    var subject = "Anything Rescue — free rebuild check: " + data.app;
+    var lines = [
+      "Hi Jax,",
+      "",
+      "I'm losing my app when Anything turns hosting off on Jan 4 and I'd like the free rebuild check.",
+      "",
+      "Name: " + data.name,
+      "Reply email: " + data.email,
+      "App name: " + data.app
+    ];
+    if (data.url) lines.push("App link: " + data.url);
+    lines.push(
+      "",
+      "What my app does:",
+      data.about,
+      "",
+      "My Anything export: " + data.zip,
+      "",
+      "If the rebuild works, I'm interested in owning it in HatchIt for $49 once.",
+      "",
+      "Thanks,",
+      data.name
+    );
+    return { subject: subject, body: lines.join("\n") };
+  }
+
+  function showError(problems){
+    errorBox.textContent = "Almost there — I still need " + problems.join(", ") + ".";
+    errorBox.classList.add("show");
+    errorBox.scrollIntoView({ block: "start" });
+  }
+
+  form.addEventListener("submit", function(ev){
+    var data = collect();
+    var problems = validate(data);
+    if (problems.length){
+      ev.preventDefault();
+      showError(problems);
+      return;
+    }
+    errorBox.classList.remove("show");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    /* valid: let the native POST to FormSubmit go through */
+  });
+
+  document.getElementById("mailto-btn").addEventListener("click", function(){
+    var data = collect();
+    var problems = validate(data);
+    if (problems.length){ showError(problems); return; }
+    errorBox.classList.remove("show");
+    var msg = buildMessage(data);
+    var link = document.createElement("a");
+    link.href = "mailto:jax@alumuno.com"
+      + "?subject=" + encodeURIComponent(msg.subject)
+      + "&body=" + encodeURIComponent(msg.body);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  /* Instant rebuild map — three taps, verdict on the page, no form. */
+  var mapAnswers = {};
+  var mapRebuilt = {
+    store: "your shop \u2014 pages, products, the works \u2014 rebuilt in HatchIt. Same store \u2014 your file this time.",
+    bookings: "your booking pages and flow, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    community: "your community app, rebuilt in HatchIt. Same people, same place \u2014 your file this time.",
+    tool: "your tool, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    other: "your app, rebuilt in HatchIt. Same app \u2014 your file this time."
+  };
+  var mapMove2 = {
+    anything: "Start the domain transfer by Dec 28 \u2014 transfers take about five days, and the free name.com move already closed on Dec 21.",
+    elsewhere: "Your domain already lives at your own registrar \u2014 when the rebuild is ready, it just points there.",
+    sub: "Line up a real domain for the rebuild \u2014 the .created.app address can stop working on Jan 4. Tell your users the new address before then."
+  };
+  function renderMap(){
+    if (!mapAnswers.sitetype || !mapAnswers.saved || !mapAnswers.domain) return;
+    document.getElementById("map-deadline").textContent = "Anything hosting turns off Jan 4, 2027. Your app stays live until then \u2014 after that it\u2019s offline, and an offline app is users you don\u2019t get back.";
+    document.getElementById("map-rebuilt").textContent = mapRebuilt[mapAnswers.sitetype];
+    var move1;
+    if (mapAnswers.saved === "yes"){
+      move1 = "Keep that ZIP in two safe places \u2014 it\u2019s what the rebuild is made from.";
+    } else {
+      move1 = "Export today at anything.com/migrate \u2014 pick your projects and Anything emails you one ZIP with your code, database, assets and secrets. Screenshot every screen while the app is still live.";
+    }
+    document.getElementById("map-move1").textContent = move1;
+    document.getElementById("map-move2").textContent = mapMove2[mapAnswers.domain];
+    document.getElementById("map-hint").hidden = true;
+    document.getElementById("map-result").hidden = false;
+  }
+  var chipGroups = document.querySelectorAll(".chips");
+  for (var g = 0; g < chipGroups.length; g++){
+    (function(groupEl){
+      var group = groupEl.getAttribute("data-group");
+      var chips = groupEl.querySelectorAll(".chip");
+      for (var c = 0; c < chips.length; c++){
+        (function(chip){
+          chip.addEventListener("click", function(){
+            for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+            chip.setAttribute("aria-pressed", "true");
+            mapAnswers[group] = chip.getAttribute("data-value");
+            renderMap();
+          });
+        })(chips[c]);
+      }
+    })(chipGroups[g]);
+  }
+})();
+</script>
+</body>
+</html>
