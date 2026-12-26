@@ -179,6 +179,21 @@
   .section-head{max-width:720px}
   .section-head h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800}
   .section-head p{color:var(--ink-2);font-size:1.05rem;margin:.8rem 0 0}
+  .map-box{margin-top:2rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+  .map-q{margin-bottom:1.4rem}
+  .map-q-label{font-weight:700;margin:0 0 .6rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+  .chip:hover{border-color:var(--violet)}
+  .chip[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+  @media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:#c4b5fd;color:#17102e;border-color:#c4b5fd}}
+  .map-hint{color:var(--ink-2);margin:.4rem 0 0}
+  .map-result{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.4rem}
+  .map-kicker{font-family:var(--font-mono);letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 1rem}
+  .map-line{margin:.55rem 0}
+  .map-moves{margin:.4rem 0 1.2rem;padding-left:1.3rem}
+  .map-moves li{margin:.35rem 0}
+  .map-note{color:var(--ink-2);margin:1rem 0 0}
 
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
   @media(max-width:820px){.facts{grid-template-columns:1fr}}
@@ -375,6 +390,62 @@
       </aside>
     </div>
   </div>
+
+  <!-- INSTANT REBUILD MAP -->
+  <section aria-labelledby="map-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="map-heading">Get your rebuild map — right now, on this page.</h2>
+        <p>Three taps. No form, no waiting on an email. You see exactly what survives, what gets rebuilt, and what it takes to own it.</p>
+      </div>
+      <div class="map-box">
+        <div class="map-q">
+          <p class="map-q-label">Where does your app live?</p>
+          <div class="chips" data-group="platform">
+            <button type="button" class="chip" data-value="rocket" aria-pressed="false">Rocket.new</button>
+            <button type="button" class="chip" data-value="universe" aria-pressed="false">Universe</button>
+            <button type="button" class="chip" data-value="anything" aria-pressed="false">Anything</button>
+            <button type="button" class="chip" data-value="other" aria-pressed="false">Somewhere else</button>
+          </div>
+        </div>
+        <div class="map-q">
+          <p class="map-q-label">What does it do?</p>
+          <div class="chips" data-group="apptype">
+            <button type="button" class="chip" data-value="bookings" aria-pressed="false">Bookings</button>
+            <button type="button" class="chip" data-value="store" aria-pressed="false">Store / payments</button>
+            <button type="button" class="chip" data-value="members" aria-pressed="false">Members / logins</button>
+            <button type="button" class="chip" data-value="content" aria-pressed="false">Content / pages</button>
+            <button type="button" class="chip" data-value="other" aria-pressed="false">Something else</button>
+          </div>
+        </div>
+        <div class="map-q">
+          <p class="map-q-label">Have you exported it?</p>
+          <div class="chips" data-group="exported">
+            <button type="button" class="chip" data-value="yes" aria-pressed="false">Yes, I have the ZIP</button>
+            <button type="button" class="chip" data-value="notyet" aria-pressed="false">Not yet</button>
+            <button type="button" class="chip" data-value="dunno" aria-pressed="false">I don&rsquo;t know how</button>
+          </div>
+        </div>
+        <p class="map-hint" id="map-hint">Answer all three and your map appears here — instantly.</p>
+        <div class="map-result" id="map-result" hidden>
+          <p class="map-kicker">Your rebuild map</p>
+          <p class="map-line"><strong>Your deadline:</strong> <span id="map-deadline"></span></p>
+          <p class="map-line"><strong>What survives:</strong> your pages, your content, your data — everything in that export carries over.</p>
+          <p class="map-line"><strong>What gets rebuilt:</strong> <span id="map-rebuilt"></span></p>
+          <p class="map-line"><strong>Your moves:</strong></p>
+          <ol class="map-moves">
+            <li id="map-move1"></li>
+            <li>Rebuild free in HatchIt — hatch it, build it, preview it.</li>
+            <li>Export it as your own file. <strong>$49 once.</strong> No $25/month forever.</li>
+          </ol>
+          <div class="map-actions">
+            <a class="btn btn-primary" href="https://alumuno.com/hatchit.html">Start free in HatchIt</a>
+          </div>
+          <p class="map-note">Want a human to check your actual export? <a href="#rescue-check">Send it below for the free rebuild check.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- WHAT HAPPENS -->
   <section aria-labelledby="what-happens">
@@ -723,6 +794,56 @@
     link.click();
     document.body.removeChild(link);
   });
+
+  /* Instant rebuild map — three taps, verdict on the page, no form. */
+  var mapAnswers = {};
+  var mapDeadlines = {
+    rocket: "Rocket downloads stop Dec 31, 2026. After that, there\u2019s nothing left to rescue.",
+    universe: "Universe goes dark Dec 31, 2026. After that, there\u2019s nothing left to rescue.",
+    anything: "Anything shuts down Jan 4, 2027. After that, there\u2019s nothing left to rescue.",
+    other: "When a platform shuts down, anything still living on its servers goes with it \u2014 the export is the only way out."
+  };
+  var mapDeadlineShort = { rocket: "Dec 31", universe: "Dec 31", anything: "Jan 4", other: "" };
+  var mapRebuilt = {
+    bookings: "your booking flow, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    store: "your store and checkout, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    members: "your member area and logins, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    content: "your pages, rebuilt in HatchIt. Same job \u2014 your file this time.",
+    other: "your app, rebuilt in HatchIt. Same job \u2014 your file this time."
+  };
+  function renderMap(){
+    if (!mapAnswers.platform || !mapAnswers.apptype || !mapAnswers.exported) return;
+    document.getElementById("map-deadline").textContent = mapDeadlines[mapAnswers.platform];
+    document.getElementById("map-rebuilt").textContent = mapRebuilt[mapAnswers.apptype];
+    var move1;
+    if (mapAnswers.exported === "yes"){
+      move1 = "Keep that ZIP in two safe places.";
+    } else if (mapDeadlineShort[mapAnswers.platform]){
+      move1 = "Export your ZIP today. This is the urgent one \u2014 after " + mapDeadlineShort[mapAnswers.platform] + " there is no download, and this map is all you\u2019d have left.";
+    } else {
+      move1 = "Export your ZIP today. This is the urgent one \u2014 once a platform closes the doors, there is no download left to grab.";
+    }
+    document.getElementById("map-move1").textContent = move1;
+    document.getElementById("map-hint").hidden = true;
+    document.getElementById("map-result").hidden = false;
+  }
+  var chipGroups = document.querySelectorAll(".chips");
+  for (var g = 0; g < chipGroups.length; g++){
+    (function(groupEl){
+      var group = groupEl.getAttribute("data-group");
+      var chips = groupEl.querySelectorAll(".chip");
+      for (var c = 0; c < chips.length; c++){
+        (function(chip){
+          chip.addEventListener("click", function(){
+            for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+            chip.setAttribute("aria-pressed", "true");
+            mapAnswers[group] = chip.getAttribute("data-value");
+            renderMap();
+          });
+        })(chips[c]);
+      }
+    })(chipGroups[g]);
+  }
 })();
 </script>
 </body>
