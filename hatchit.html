@@ -41,6 +41,12 @@
   .price b { color: var(--ink); }
   .gh { display: inline-block; margin-top: 28px; color: var(--egg); text-decoration: none; font-size: 15px; font-weight: 600; }
   .gh:hover { text-decoration: underline; }
+
+  .buy { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+  .buy a { text-decoration:none; font-weight:700; font-size:15px; padding:12px 20px; border-radius:999px; border:1px solid var(--egg); color:var(--ink); }
+  .buy a:hover { background:rgba(127,216,234,.14); }
+  .buy a.gold { border-color:var(--gold); }
+  .buy a.gold:hover { background:rgba(255,201,77,.14); }
 </style>
 </head>
 <body>
@@ -55,6 +61,13 @@
     <b>$0</b> free to start &nbsp;·&nbsp; <b>$49</b> Builder, once &nbsp;·&nbsp; <b>$199</b> Incubator, once<br>
     No subscription. Ever.
   </p>
+
+  <div class="buy">
+    <a href="https://buy.stripe.com/bJe8wJ175egJ8qr6E9aMU00" target="_blank" rel="noopener">Builder $49 USD — own the file</a>
+    <a href="https://buy.stripe.com/fZu00d4jh7SlcGH2nTaMU01" target="_blank" rel="noopener">Builder $49 CAD</a>
+    <a class="gold" href="https://buy.stripe.com/fZucMZ2b93C59uv5A5aMU03" target="_blank" rel="noopener">Incubator Founder's Seat $199 USD</a>
+    <a class="gold" href="https://buy.stripe.com/8x2eV7g1Za0tfST0fLaMU02" target="_blank" rel="noopener">Incubator Founder's Seat $199 CAD</a>
+  </div>
 
   <a class="gh" href="https://github.com/Alumuno">github.com/Alumuno</a>
 </main>
