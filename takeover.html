@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE TAKEOVER — builders × promoters | ALUMUNO</title>
+<style>
+  :root{
+    --bg:#07050c; --panel:#120e1c; --line:#2a2140;
+    --text:#ece8f8; --mut:#9a8fb8;
+    --blue:#6db3ff; --purple:#b98cff; --green:#5be07f; --yellow:#f2d968; --red:#ff6b6b;
+    --pink:#ff4fd8; --cyan:#4fe0ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(255,79,216,.16), transparent 60%),
+      radial-gradient(800px 500px at 92% 0%, rgba(79,224,255,.14), transparent 60%),
+      radial-gradient(700px 600px at 50% 120%, rgba(109,74,255,.18), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh; padding:40px 16px 64px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:34px;position:relative}
+  .kicker{font-size:12px;letter-spacing:5px;color:var(--pink);text-transform:uppercase;margin-bottom:10px}
+  h1{
+    font-size:clamp(42px,9vw,86px);line-height:.9;letter-spacing:-2px;font-weight:900;
+    text-transform:uppercase;
+    background:linear-gradient(180deg,#fff 0%,#ffd9f8 35%,#ff4fd8 60%,#6d4aff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 40px rgba(255,79,216,.25);
+  }
+  h1 .glow{display:block;font-size:.4em;letter-spacing:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:var(--mut);font-size:15px;margin-top:14px;line-height:1.6}
+  .tag b{color:var(--text)}
+
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:26px 0 34px;padding:9px 0;background:rgba(18,14,28,.6)}
+  .marquee span{display:inline-block;white-space:nowrap;color:var(--mut);font-size:12px;letter-spacing:3px;
+    text-transform:uppercase;animation:slide 26s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  @media(max-width:720px){.sides{grid-template-columns:1fr}}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .side.supply{border-color:rgba(79,224,255,.35);box-shadow:0 0 40px rgba(79,224,255,.06) inset}
+  .side.demand{border-color:rgba(255,79,216,.35);box-shadow:0 0 40px rgba(255,79,216,.06) inset}
+  .side h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+  .supply h2{color:var(--cyan)} .demand h2{color:var(--pink)}
+  .side p{color:var(--mut);font-size:13px;line-height:1.6}
+  .x{display:flex;justify-content:center;align-items:center;margin:8px 0 22px;color:var(--purple);
+    font-size:13px;letter-spacing:4px;text-transform:uppercase}
+  .x b{color:var(--text);font-size:20px;margin:0 12px;text-shadow:0 0 20px rgba(185,140,255,.6)}
+
+  .board{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .board h3{font-size:15px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+  .board .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+
+  form.post{display:grid;gap:10px;margin-bottom:26px}
+  input,textarea{width:100%;background:#0b0814;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-size:14px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(79,224,255,.12)}
+  textarea{min-height:64px;resize:vertical}
+  .postrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){.postrow{grid-template-columns:1fr}}
+  button.main{background:linear-gradient(90deg,#6d4aff,#ff4fd8);border:none;color:#fff;font-weight:800;
+    padding:13px 22px;border-radius:10px;font-size:14px;letter-spacing:1px;cursor:pointer;text-transform:uppercase}
+  button.main:hover{filter:brightness(1.15)}
+  button.main:disabled{opacity:.5;cursor:default}
+
+  ul.deals{list-style:none;display:grid;gap:10px}
+  li.deal{background:#0b0814;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  li.deal.claimed{border-color:rgba(91,224,127,.4)}
+  .deal .what{font-size:14px;line-height:1.5}
+  .deal .who{color:var(--mut);font-size:12px;margin-top:4px}
+  .deal .who b{color:var(--cyan)}
+  .deal .status{flex:0 0 auto;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .status.open{background:rgba(242,217,104,.12);color:var(--yellow);border:1px solid rgba(242,217,104,.35)}
+  .status.taken{background:rgba(91,224,127,.12);color:var(--green);border:1px solid rgba(91,224,127,.35)}
+  .claim{border:1px solid var(--line);background:transparent;color:var(--text);font-size:12px;
+    padding:6px 12px;border-radius:999px;cursor:pointer;letter-spacing:1px}
+  .claim:hover{border-color:var(--green);color:var(--green)}
+  .empty{color:var(--mut);font-size:13px;padding:18px 4px;text-align:center}
+
+  .foot{margin-top:30px;color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+  .foot a{color:var(--cyan);text-decoration:none}
+  .cta{display:inline-block;margin-top:22px;background:#6d4aff;color:#fff;text-decoration:none;
+    font-weight:700;padding:14px 28px;border-radius:10px;font-size:14px}
+  .stamp{color:var(--mut);font-size:11px;text-align:right;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">ALUMUNO · THE STREET TAKEOVER</div>
+    <h1>THE TAKEOVER<span class="glow">builders × promoters — the meet-up</span></h1>
+    <div class="tag">
+      A builder has a build and no noise. A promoter has reach and nothing to run.
+      <b>This is the corner where they meet.</b> Nobody hires anybody here — you just
+      put it on the wall, and somebody picks it up.
+    </div>
+  </header>
+
+  <div class="marquee"><span>BUILD IT · PUT IT ON THE WALL · SOMEBODY PICKS IT UP · YOU SHIP IT · $49 ONCE · NO SUBSCRIPTION · FOR LUNA · BUILD IT · PUT IT ON THE WALL · SOMEBODY PICKS IT UP · YOU SHIP IT · $49 ONCE · NO SUBSCRIPTION · FOR LUNA · </span></div>
+
+  <div class="sides">
+    <div class="side supply">
+      <h2>◈ SUPPLY — the build</h2>
+      <p>You made something. Drop it on the wall: what it is, who it's for, where to look at it.</p>
+    </div>
+    <div class="side demand">
+      <h2>◈ DEMAND — the noise</h2>
+      <p>You can promote. Pick a build off the wall, run it, and log it. No contracts — just work.</p>
+    </div>
+  </div>
+  <div class="x"><b>↔</b> SUPPLY MEETS DEMAND RIGHT HERE</div>
+
+  <div class="board">
+    <h3>On the wall</h3>
+    <div class="sub">Post a build below. It lands on the wall in this browser (it's the shop window, not a database yet).</div>
+
+    <form class="post" id="postForm">
+      <div class="postrow">
+        <input id="pName" placeholder="Your build — name" maxlength="60" required>
+        <input id="pWho" placeholder="Handle or link (X, TikTok, site…)" maxlength="80">
+      </div>
+      <textarea id="pWhat" placeholder="One line — what it is, who it's for…" maxlength="200" required></textarea>
+      <button class="main" type="submit">PUT IT ON THE WALL</button>
+    </form>
+
+    <ul class="deals" id="deals"></ul>
+  </div>
+
+  <div class="foot">
+    First one on the wall is the one you're looking at — <a href="hatchit.html">HatchIt ShipIt, $49 once</a>.<br>
+    The game runs the promotion room for you: Scout finds the builders, PitchIt writes the reply, Tracker follows up.
+    <br><span class="stamp">$LUWO — For Luna · © ALUMUNO TECHNOLOGIES INC.</span>
+  </div>
+</div>
+
+<script>
+  // The wall: the first post is the house build. Local only for now —
+  // no backend, no login. This is the shop window.
+  var DEALS = [
+    { id: 1, name: "HatchIt ShipIt — $49 once", who: "@JaxWolfThrone", what: "Build the app, no code, ship it. Export the ZIP, rebuild in three taps, own it forever.", state: "open", house: true }
+  ];
+  var KEY = "alumuno_takeover_v1";
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(s) && s.length) DEALS = s; } catch (e) {}
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(DEALS)); } catch (e) {} }
+
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+  function render() {
+    var ul = document.getElementById("deals");
+    ul.innerHTML = "";
+    if (!DEALS.length) {
+      ul.innerHTML = '<li class="empty">Nothing on the wall yet — be the first.</li>';
+      return;
+    }
+    DEALS.forEach(function (d, i) {
+      var li = document.createElement("li");
+      li.className = "deal" + (d.state === "taken" ? " claimed" : "");
+      var st = d.state === "taken" ? '<span class="status taken">picked up</span>'
+                                  : '<span class="status open">open</span>';
+      var btn = d.state === "open"
+        ? '<button class="claim" data-i="' + i + '">PICK IT UP →</button>'
+        : "";
+      li.innerHTML =
+        '<div><div class="what">' + esc(d.name) + ' — ' + esc(d.what) + '</div>' +
+        '<div class="who">by <b>' + esc(d.who || "anonymous") + '</b></div></div>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-direction:column">' + st + btn + '</div>';
+      ul.appendChild(li);
+    });
+    Array.prototype.forEach.call(ul.querySelectorAll("button.claim"), function (b) {
+      b.addEventListener("click", function () {
+        var i = parseInt(b.getAttribute("data-i"), 10);
+        DEALS[i].state = "taken";
+        save(); render();
+      });
+    });
+  }
+
+  document.getElementById("postForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("pName").value.trim();
+    var what = document.getElementById("pWhat").value.trim();
+    var who = document.getElementById("pWho").value.trim();
+    if (!name || !what) return;
+    DEALS.push({ id: Date.now(), name: name, who: who, what: what, state: "open" });
+    save(); render();
+    ev.target.reset();
+  });
+
+  render();
+</script>
+</body>
+</html>
