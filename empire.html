@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPIRE — everything done, one glance | ALUMUNO</title>
+<style>
+  :root{
+    --bg:#0b0812; --panel:#141020; --line:#2a2140;
+    --text:#e8e4f5; --mut:#9a8fb8;
+    --blue:#6db3ff; --purple:#b98cff; --green:#5be07f; --yellow:#f2d968; --red:#ff6b6b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 16px}
+  .wrap{max-width:720px;width:100%}
+  h1{font-size:28px;letter-spacing:2px;margin-bottom:6px}
+  .tag{color:var(--mut);font-size:15px;margin-bottom:28px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .stamp{color:var(--mut);font-size:12px;margin:14px 2px 26px;text-align:right}
+  ul.wall{list-style:none}
+  li.row{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;align-items:flex-start}
+  li.row:last-child{border-bottom:none}
+  .dot{flex:0 0 18px;text-align:center}
+  .blue{color:var(--blue)}.purple{color:var(--purple)}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}
+  .note{color:var(--mut);font-size:13px;margin-top:20px;line-height:1.6}
+  .cta{display:inline-block;margin-top:26px;background:#6d4aff;color:#fff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:10px;font-size:15px}
+  .cta:hover{filter:brightness(1.1)}
+  footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EMPIRE</h1>
+  <div class="tag">Everything done, one glance. For Luna.</div>
+
+  <div class="panel">
+    <ul class="wall">
+      <li class="row"><span class="dot blue">🔵</span><span><strong>HatchIt web build</strong> — export on disk, 6.38 MB, dated 2026-12-29 — deployed at <a style="color:var(--blue)" href="/hatchit.html">alumuno.com/hatchit.html</a></span></li>
+      <li class="row"><span class="dot purple">🟣</span><span><strong>PRIME / Fugu vault</strong> — present, 15 entries at the top level</span></li>
+      <li class="row"><span class="dot green">🟢</span><span><strong>Crowned Wolf build</strong> — model in the game AND the original in PRIME/hatchery</span></li>
+      <li class="row"><span class="dot yellow">🟡</span><span><strong>Empire ledger</strong> — ~/PRIME/EMPIRE_LEDGER.md, last touched 2026-12-30</span></li>
+      <li class="row"><span class="dot yellow">🟡</span><span><strong>Promo factory</strong> — folder present, no drop stamped with today's date yet</span></li>
+      <li class="row"><span class="dot green">🟢</span><span><strong>LUWONODE (Pi)</strong> — answering on ssh 10.0.0.210:22</span></li>
+      <li class="row"><span class="dot red">🔴</span><span><strong>LUWA Oracle (7878)</strong> — nothing answering on this machine</span></li>
+    </ul>
+  </div>
+  <div class="stamp">Checked live 2026-12-30 18:50 — from the workshop machine, this moment. A red door is not shame; it is the to-do list, visible at last.</div>
+
+  <div class="note">
+    Every row above is checked the same way inside the HatchIt room — open the game, click the egg, and the Empire wall answers live on your own machine.
+  </div>
+
+  <a class="cta" href="/hatchit.html">PLAY HATCHIT — CLICK THE EGG</a>
+</div>
+<footer>$LUWO — For Luna · © ALUMUNO TECHNOLOGIES INC.</footer>
+</body>
+</html>
